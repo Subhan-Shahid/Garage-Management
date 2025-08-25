@@ -1,0 +1,31 @@
+/* Completely remove yellow autofill background */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active,
+input:-internal-autofill-selected,
+input:-internal-autofill-previewed,
+input:-internal-autofill-selected {
+  -webkit-box-shadow: 0 0 0 1000px white inset !important;
+  -webkit-text-fill-color: #000 !important;
+  transition: background-color 5000s ease-in-out 0s;
+  background-color: white !important;
+  background-image: none !important;
+  color: #000 !important;
+}
+
+/* For dark mode */
+.dark input:-webkit-autofill,
+.dark input:-webkit-autofill:hover,
+.dark input:-webkit-autofill:focus,
+.dark input:-webkit-autofill:active,
+.dark input:-internal-autofill-selected,
+.dark input:-internal-autofill-previewed,
+.dark input:-internal-autofill-selected {
+  -webkit-box-shadow: 0 0 0 1000px #1e293b inset !important; /* slate-800 */
+  -webkit-text-fill-color: #e2e8f0 !important; /* slate-200 */
+  transition: background-color 5000s ease-in-out 0s;
+  background-color: #1e293b !important;
+  background-image: none !important;
+  color: #e2e8f0 !important;
+}

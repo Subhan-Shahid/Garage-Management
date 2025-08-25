@@ -1,0 +1,270 @@
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Completely remove yellow autofill background */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active,
+input:-internal-autofill-selected,
+input:-internal-autofill-previewed,
+input:-internal-autofill-selected,
+select:-webkit-autofill,
+select:-webkit-autofill:hover,
+select:-webkit-autofill:focus,
+select:-webkit-autofill:active,
+textarea:-webkit-autofill,
+textarea:-webkit-autofill:hover,
+textarea:-webkit-autofill:focus,
+textarea:-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0 1000px white inset !important;
+  -webkit-text-fill-color: rgb(0, 0, 0) !important;
+  transition: background-color 5000s ease-in-out 0s !important;
+  background-color: white !important;
+  background-image: none !important;
+  color: rgb(0, 0, 0) !important;
+  caret-color: rgb(0, 0, 0) !important;
+}
+
+/* For dark mode */
+.dark input:-webkit-autofill,
+.dark input:-webkit-autofill:hover,
+.dark input:-webkit-autofill:focus,
+.dark input:-webkit-autofill:active,
+.dark input:-internal-autofill-selected,
+.dark input:-internal-autofill-previewed,
+.dark input:-internal-autofill-selected,
+.dark select:-webkit-autofill,
+.dark select:-webkit-autofill:hover,
+.dark select:-webkit-autofill:focus,
+.dark select:-webkit-autofill:active,
+.dark textarea:-webkit-autofill,
+.dark textarea:-webkit-autofill:hover,
+.dark textarea:-webkit-autofill:focus,
+.dark textarea:-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0 1000px rgb(15, 23, 42) inset !important; /* slate-900 */
+  -webkit-text-fill-color: rgb(226, 232, 240) !important; /* slate-200 */
+  transition: background-color 5000s ease-in-out 0s !important;
+  background-color: rgb(15, 23, 42) !important; /* slate-900 */
+  background-image: none !important;
+  color: rgb(226, 232, 240) !important; /* slate-200 */
+  caret-color: rgb(226, 232, 240) !important; /* slate-200 */
+}
+
+/* Strict Blue/White/Black Color Scheme */
+
+@layer base {
+  :root {
+    --background: 255 255 255; /* White */
+    --foreground: 0 0 0; /* Black */
+
+    --card: 255 255 255; /* White */
+    --card-foreground: 0 0 0; /* Black */
+
+    --popover: 255 255 255; /* White */
+    --popover-foreground: 0 0 0; /* Black */
+
+    --primary: 30 64 175; /* Blue #1e40af */
+    --primary-foreground: 255 255 255; /* White */
+
+    --secondary: 241 245 249; /* Light Blue-Gray */
+    --secondary-foreground: 0 0 0; /* Black */
+
+    --muted: 248 250 252; /* Very Light Blue */
+    --muted-foreground: 71 85 105; /* Dark Blue-Gray */
+
+    --accent: 59 130 246; /* Bright Blue #3b82f6 */
+    --accent-foreground: 255 255 255; /* White */
+
+    --destructive: 0 0 0; /* Black for destructive actions */
+    --destructive-foreground: 255 255 255; /* White */
+
+    --border: 226 232 240; /* Light Blue-Gray */
+    --input: 241 245 249; /* Light Blue-Gray */
+    --ring: 30 64 175; /* Blue */
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 255 255 255; /* White */
+    --sidebar-foreground: 71 85 105; /* Dark Blue-Gray */
+    --sidebar-primary: 30 64 175; /* Blue */
+    --sidebar-primary-foreground: 255 255 255; /* White */
+    --sidebar-accent: 241 245 249; /* Light Blue-Gray */
+    --sidebar-accent-foreground: 0 0 0; /* Black */
+    --sidebar-border: 226 232 240; /* Light Blue-Gray */
+    --sidebar-ring: 30 64 175; /* Blue */
+  }
+
+  .dark {
+    --background: 0 0 0; /* Black */
+    --foreground: 255 255 255; /* White */
+
+    --card: 15 23 42; /* Dark Blue */
+    --card-foreground: 255 255 255; /* White */
+
+    --popover: 15 23 42; /* Dark Blue */
+    --popover-foreground: 255 255 255; /* White */
+
+    --primary: 59 130 246; /* Bright Blue */
+    --primary-foreground: 0 0 0; /* Black */
+
+    --secondary: 30 41 59; /* Medium Dark Blue */
+    --secondary-foreground: 255 255 255; /* White */
+
+    --muted: 51 65 85; /* Medium Blue */
+    --muted-foreground: 203 213 225; /* Light Blue-Gray */
+
+    --accent: 59 130 246; /* Bright Blue */
+    --accent-foreground: 0 0 0; /* Black */
+
+    --destructive: 255 255 255; /* White for destructive in dark mode */
+    --destructive-foreground: 0 0 0; /* Black */
+
+    --border: 51 65 85; /* Medium Blue */
+    --input: 51 65 85; /* Medium Blue */
+    --ring: 59 130 246; /* Bright Blue */
+
+    --sidebar-background: 15 23 42; /* Dark Blue */
+    --sidebar-foreground: 203 213 225; /* Light Blue-Gray */
+    --sidebar-primary: 59 130 246; /* Bright Blue */
+    --sidebar-primary-foreground: 0 0 0; /* Black */
+    --sidebar-accent: 30 41 59; /* Medium Dark Blue */
+    --sidebar-accent-foreground: 255 255 255; /* White */
+    --sidebar-border: 51 65 85; /* Medium Blue */
+    --sidebar-ring: 59 130 246; /* Bright Blue */
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-poppins;
+    font-feature-settings: "rlig" 1, "calt" 1;
+    background: #fff !important;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-poppins font-semibold;
+  }
+}
+
+@layer components {
+  .status-badge {
+    @apply inline-flex items-center rounded-full px-3 py-1 text-xs font-medium transition-all duration-200;
+  }
+  
+  .status-pending {
+    @apply bg-slate-100 text-slate-800 border border-slate-300;
+  }
+  
+  .status-progress {
+    @apply bg-blue-100 text-blue-800 border border-blue-300;
+  }
+  
+  .status-completed {
+    @apply bg-blue-50 text-blue-900 border border-blue-200;
+  }
+  
+  .status-cancelled {
+    @apply bg-black text-white border border-gray-800;
+  }
+
+  .card-hover {
+    @apply transition-all duration-300 hover:shadow-lg hover:-translate-y-1 hover:scale-[1.02];
+  }
+
+  .btn-primary {
+    @apply bg-primary text-primary-foreground hover:shadow-lg transform hover:scale-105 transition-all duration-200;
+  }
+
+  .btn-secondary {
+    @apply bg-secondary text-secondary-foreground hover:shadow-md transform hover:scale-105 transition-all duration-200;
+  }
+
+  .gradient-text {
+    @apply bg-gradient-to-r from-blue-600 to-blue-800 bg-clip-text text-transparent;
+  }
+
+  .shimmer {
+    @apply relative overflow-hidden;
+  }
+
+  .shimmer::before {
+    @apply absolute inset-0 -translate-x-full animate-shimmer bg-gradient-to-r from-transparent via-white/20 to-transparent;
+    content: '';
+  }
+}
+
+/* Remove yellow highlights from form elements */
+input, select, textarea, button {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* Remove yellow autofill background */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0 1000px white inset !important;
+  -webkit-text-fill-color: #1e293b !important;
+  transition: background-color 5000s ease-in-out 0s, color 5000s ease-in-out 0s !important;
+}
+
+.dark input:-webkit-autofill,
+.dark input:-webkit-autofill:hover,
+.dark input:-webkit-autofill:focus,
+.dark input:-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0 1000px #0f172a inset !important;
+  -webkit-text-fill-color: #e2e8f0 !important;
+}
+
+/* Custom scrollbar - Blue/White/Black only */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-slate-100;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-blue-500 rounded-full hover:bg-blue-600;
+}
+
+/* High-contrast text overrides for dark mode */
+@layer utilities {
+  .dark .text-slate-700,
+  .dark .text-slate-600 {
+    color: rgb(203 213 225); /* slate-300 */
+  }
+  
+  .dark .text-slate-500,
+  .dark .text-slate-400 {
+    color: rgb(148 163 184); /* slate-400 */
+  }
+  
+  .dark .text-slate-800 {
+    color: rgb(226 232 240); /* slate-200 */
+  }
+  
+  .dark .text-black {
+    color: rgb(255 255 255); /* white */
+  }
+}
+
+/* Dark mode scrollbar */
+.dark ::-webkit-scrollbar-track {
+  @apply bg-slate-800;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  @apply bg-blue-400 hover:bg-blue-300;
+}
